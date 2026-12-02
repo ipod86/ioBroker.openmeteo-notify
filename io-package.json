@@ -5,7 +5,7 @@
     "news": {
       "0.7.0": {
         "en": "feat: web components – location and widget are chosen from a list (selectSendTo; AURA 0.113.2+, vis-2 2.20.10+), widgets set up before keep working",
-        "de": "Feat: Webkomponenten — Ort und Widget aus einer Liste wählen (SelectSendTo; AURA 0.113.2+, vis-2 2.20.10+), Widgets vorher weiter",
+        "de": "Neu: Web-Komponenten – Ort und Widget werden aus einer Liste gewählt (selectSendTo; AURA ab 0.113.2, vis-2 ab 2.20.10), eingerichtete Widgets laufen weiter",
         "ru": "feat: веб-компоненты — местоположение и виджет выбираются из списка (SelectSendTo; AURA 0.113.2+, vis-2 2.20.10+), виджеты настроены перед продолжением работы",
         "pt": "feat: componentes web — escolha o local e o widget em uma lista (SelectSendTo; AURA 0.113.2+, vis-2 2.20.10+) e configurados antes de continuar",
         "nl": "prestatie: webcomponenten — locatie en widget worden gekozen uit een lijst (SelectSendTo; AURA 0.113.2+, vis-2 2.20.10+), widgets worden ingesteld voordat ze blijven werken",
