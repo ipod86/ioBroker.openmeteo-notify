@@ -313,7 +313,7 @@ This adapter is an independent community project and is not affiliated with or e
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.7.0 (2026-12-02)
 * (ipod86) feat: web components – location and widget are chosen from a list (selectSendTo; AURA 0.113.2+, vis-2 2.20.10+), widgets set up before keep working
 
 ### 0.6.1 (2026-11-18)
@@ -339,9 +339,6 @@ This adapter is an independent community project and is not affiliated with or e
 * (ipod86) fix: a widget never draws more days than the forecast has (empty second row)
 * (ipod86) fix: WMO symbols light on dark backgrounds with an own text color
 * (ipod86) fix: wind chart showed NaN where a view has no gust values
-
-### 0.4.1 (2026-10-22)
-* (ipod86) feat: short-range forecast in all widgets (text line, precipitation strip, "15 min" chart view) and as `minutely.text` – widget size unchanged
 
 Older changelogs are available in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 

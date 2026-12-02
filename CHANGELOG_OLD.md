@@ -100,6 +100,9 @@
 
 ### 0.0.1
 * Initial release
+## 0.4.1 (2026-10-22)
+* (ipod86) feat: short-range forecast in all widgets (text line, precipitation strip, "15 min" chart view) and as `minutely.text` – widget size unchanged
+
 ## 0.4.0 (2026-10-21)
 * (ipod86) fix: suncalc 2.1.1 – corrected moon phase, moonrise/moonset now assigned to the local calendar day
 * (ipod86) feat: optional 15-minute forecast for the next 1–4 hours with its own interval and "precipitation starts soon" notification
