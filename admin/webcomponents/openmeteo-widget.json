@@ -44,9 +44,8 @@
         ]
       },
       "widget": {
-        "type": "objectId",
-        "types": "state",
-        "root": "openmeteo-notify",
+        "type": "selectSendTo",
+        "command": "getWidgets",
         "label": {
           "en": "Widget",
           "de": "Widget"
@@ -58,9 +57,8 @@
         "hidden": "data.mode === 'custom'"
       },
       "location": {
-        "type": "objectId",
-        "types": "channel",
-        "root": "openmeteo-notify",
+        "type": "selectSendTo",
+        "command": "getLocations",
         "label": {
           "en": "Location",
           "de": "Ort"

@@ -47,7 +47,7 @@ Der Adapter erzeugt pro Standort ein eigenständiges, animiertes Wetter-Wallpape
 - Direkt als URL je Web-Instanz erreichbar (`current.wallpaper_url_<instance>`) — keine VIS-Einbindung nötig
 
 ### Widgets (Web-Komponenten) für AURA, vis-2, devices und andere Visualisierungen
-Das Wetter-Widget und der Bildschirmschoner gibt es auch als Web-Komponenten (`@iobroker/web-components`). AURA (ab 0.106.0, empfohlen ab 0.112.0), vis-2 (ab 2.20.7), der Geräte-Adapter devices (ab 4.3.0) und jede andere Visualisierung, die Web-Komponenten unterstützt, bieten sie in ihrer Widget-Auswahl an – ohne HTML-Bindung.
+Das Wetter-Widget und der Bildschirmschoner gibt es auch als Web-Komponenten (`@iobroker/web-components`). AURA (ab 0.106.0, empfohlen ab 0.112.0), vis-2 (ab 2.20.7), der Geräte-Adapter devices (ab 4.3.0) und jede andere Visualisierung, die Web-Komponenten unterstützt, bieten sie in ihrer Widget-Auswahl an – ohne HTML-Bindung. Ort und Widget werden aus einer Liste des Adapters gewählt (AURA ab 0.113.2, vis-2 ab 2.20.10); ältere Versionen und andere Visualisierungen zeigen stattdessen ein Textfeld für die Objekt-ID. Bereits eingerichtete Widgets laufen unverändert weiter.
 - **Open-Meteo Wetter** – entweder ein Widget aus den Adapter-Einstellungen oder direkt in der Visualisierung eingestellt: Ort, Variante (einfach/erweitert/Chart), Tage, Icon-Set, Farben, Größen und Chart-Optionen
 - übernimmt auf Wunsch die Textfarbe aus dem Theme der Visualisierung
 - passt sich in die Kachel ein, statt zu scrollen
@@ -317,6 +317,9 @@ Dieser Adapter ist ein unabhängiges Community-Projekt und steht in keiner Verbi
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (ipod86) feat: Web-Komponenten – Ort und Widget aus einer Liste wählbar (selectSendTo; AURA ab 0.113.2, vis-2 ab 2.20.10), eingerichtete Widgets laufen weiter
+
 ### 0.6.1 (2026-11-18)
 * (ipod86) Neu: direkt im eigenen Format zusätzlich an Gotify, SMS (gsmsms, seven.io), Discord, MAX, ioBroker Visu App und Synology Chat; wählbar sind nur unterstützte und installierte Messenger, jeweils mit eigenen Feldern
 * (ipod86) Geändert: kein allgemeines Benachrichtigungsformat und keine freie Instanzeingabe mehr – andere Messenger über den Benachrichtigungsmanager

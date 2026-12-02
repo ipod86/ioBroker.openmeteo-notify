@@ -20,9 +20,8 @@
     "type": "panel",
     "items": {
       "location": {
-        "type": "objectId",
-        "types": "channel",
-        "root": "openmeteo-notify",
+        "type": "selectSendTo",
+        "command": "getLocations",
         "label": {
           "en": "Location",
           "de": "Ort"
