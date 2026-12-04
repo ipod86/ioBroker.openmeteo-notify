@@ -14,7 +14,7 @@ updates:
     directories:
       - '**/*'
     cooldown:
-      default: 7
+      default-days: 7
     ignore:
       - dependency-name: '@types/node'
         update-types:
@@ -35,19 +35,6 @@ updates:
       - dependency-name: '@mui/*'
         update-types:
           - 'version-update:semver-major'
-
-  - package-ecosystem: 'npm'
-    directory: '/src-webcomponents'
-    schedule:
-      interval: 'cron'
-      cron: '5 0 3 * *'
-      timezone: 'Europe/Berlin'
-    open-pull-requests-limit: 15
-    assignees:
-      - 'ipod86'
-    versioning-strategy: 'increase'
-    cooldown:
-      default-days: 7
 
   - package-ecosystem: 'github-actions'
     directory: '/'
