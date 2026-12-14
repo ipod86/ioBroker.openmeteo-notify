@@ -205,6 +205,8 @@
     "dailyImageEnabled": false,
     "dailyImageTime": "07:00",
     "dailyImageTheme": "light",
+    "dailyImageLocation": "",
+    "dailyImageIconSet": "",
     "enableAirQuality": true,
     "enableAirQualityHourly": false,
     "enableAstronomy": true,

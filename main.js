@@ -4415,12 +4415,14 @@ ${(() => {
 	}
 
 	/**
-	 * Renders today's weather image of the first location as PNG.
+	 * Renders today's weather image of the chosen location (else the first one) as PNG.
 	 *
 	 * @returns {Promise<{png: Buffer, name: string, lang: string}>} image, location name and language
 	 */
 	async renderDailyImage() {
-		const loc = (this.config.locations || []).find(l => l && normalizeId(l.name || ""));
+		const valid = (this.config.locations || []).filter(l => l && normalizeId(l.name || ""));
+		// the chosen location, else the first one (also when the chosen one was deleted)
+		const loc = valid.find(l => l.name === this.config.dailyImageLocation) || valid[0];
 		if (!loc) {
 			throw new Error("no location configured");
 		}
@@ -4438,7 +4440,11 @@ ${(() => {
 		}
 		const rawLang = (this._systemLang || "en").toLowerCase();
 		const lang = I18N_CHART[rawLang] ? rawLang : I18N_CHART[rawLang.split("-")[0]] ? rawLang.split("-")[0] : "en";
-		const layout = { ...DEFAULT_LAYOUT, theme: this.config.dailyImageTheme === "dark" ? "dark" : "light" };
+		const layout = {
+			...DEFAULT_LAYOUT,
+			theme: this.config.dailyImageTheme === "dark" ? "dark" : "light",
+			iconSet: WIDGET_ICON_SETS.includes(this.config.dailyImageIconSet) ? this.config.dailyImageIconSet : "",
+		};
 		// the icon set of the instance unless the layout names its own
 		const iconSet = layout.iconSet || this.config.iconSet || "basmilius";
 		const icons = await this._dailyImageIcons(data, iconSet, THEMES[layout.theme].card);

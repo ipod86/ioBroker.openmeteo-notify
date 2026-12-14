@@ -223,14 +223,13 @@
 	"mf_sevenio_phone": "Phone number or contact",
 	"mh_sevenio": "Obbligatorio: numero come +491701234567 o un nome di contatto di seven.io. L'SMS viene inviato tramite seven.io.",
 	"dailyImageHeader": "Immagine meteo giornaliera",
-	"dailyImageIntro": "Ogni mattina un'immagine delle previsioni di oggi per la prima località: curva della temperatura, quantità e probabilità di precipitazioni, massima e minima, vento, UV e sole. Viene inviata ai messenger qui sopra in grado di mostrare immagini (attualmente Telegram).",
+	"dailyImageIntro": "Ogni mattina un'immagine delle previsioni di oggi: curva della temperatura, quantità e probabilità di precipitazioni, massima e minima, vento, UV e sole. Viene inviata ai messenger qui sopra in grado di mostrare immagini (attualmente Telegram).",
 	"dailyImageEnabled": "Invia immagine meteo giornaliera",
 	"dailyImageTime": "Ora",
 	"dailyImageSendNow": "Invia ora",
-	"dailyImageHelp": "«Invia ora» usa le impostazioni e i messenger già salvati.",
 	"dailyImageNoMessenger": "Aggiungi un'istanza Telegram ai messenger qui sopra: l'immagine viene inviata solo lì.",
 	"dailyImageNoHourly": "Le curve di temperatura e precipitazioni richiedono valori orari: imposta «giorni orari» ad almeno 1.",
 	"dailyImageSent": "Immagine inviata a %s messenger.",
 	"dailyImageTheme": "Tema",
-	"dailyImageThemeHelp": "Le icone meteo di ogni set vengono adattate automaticamente al tema, così restano sempre ben visibili."
+	"dailyImageIconSetInstance": "Come nelle impostazioni generali"
 }

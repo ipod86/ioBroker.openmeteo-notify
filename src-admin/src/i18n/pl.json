@@ -223,14 +223,13 @@
 	"mf_sevenio_phone": "Phone number or contact",
 	"mh_sevenio": "Wymagane: numer w postaci +491701234567 lub nazwa kontaktu z seven.io. SMS jest wysyłany przez seven.io.",
 	"dailyImageHeader": "Codzienny obraz pogody",
-	"dailyImageIntro": "Każdego ranka obraz dzisiejszej prognozy dla pierwszej lokalizacji: przebieg temperatury, ilość i prawdopodobieństwo opadów, maksimum i minimum, wiatr, UV i słońce. Trafia do komunikatorów powyżej, które potrafią wyświetlać obrazy (obecnie Telegram).",
+	"dailyImageIntro": "Każdego ranka obraz dzisiejszej prognozy: przebieg temperatury, ilość i prawdopodobieństwo opadów, maksimum i minimum, wiatr, UV i słońce. Trafia do komunikatorów powyżej, które potrafią wyświetlać obrazy (obecnie Telegram).",
 	"dailyImageEnabled": "Wysyłaj codzienny obraz pogody",
 	"dailyImageTime": "Godzina",
 	"dailyImageSendNow": "Wyślij teraz",
-	"dailyImageHelp": "„Wyślij teraz” używa zapisanych ustawień i komunikatorów.",
 	"dailyImageNoMessenger": "Dodaj powyżej instancję Telegram do komunikatorów – obraz jest wysyłany tylko tam.",
 	"dailyImageNoHourly": "Krzywe temperatury i opadów wymagają wartości godzinowych: ustaw „dni godzinowe” na co najmniej 1.",
 	"dailyImageSent": "Obraz wysłany do %s komunikatora(ów).",
 	"dailyImageTheme": "Motyw",
-	"dailyImageThemeHelp": "Ikony pogody z każdego zestawu są automatycznie dopasowywane do motywu, aby zawsze były dobrze widoczne."
+	"dailyImageIconSetInstance": "Jak w ustawieniach ogólnych"
 }

@@ -23,7 +23,7 @@ const AMCHARTS_PREVIEW: Record<string, string> = {
 	"99": "thunder",
 };
 
-const ICON_SETS = [
+export const ICON_SETS = [
 	{ value: "basmilius", label: "Meteocons (statisch)", ext: "png", amcharts: false, custom: false },
 	{ value: "basmilius_animated", label: "Meteocons (animiert)", ext: "svg", amcharts: false, custom: false },
 	{ value: "amcharts_animated", label: "amCharts (animiert)", ext: "svg", amcharts: true, custom: false },

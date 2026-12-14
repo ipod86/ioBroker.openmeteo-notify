@@ -2,6 +2,7 @@ import React from "react";
 import { Alert, Box, Button, FormControlLabel, MenuItem, Switch, TextField, Typography } from "@mui/material";
 import { I18n } from "@iobroker/adapter-react-v5";
 import { OpenMeteoConfig } from "../types";
+import { ICON_SETS } from "./IconSetPicker";
 
 interface Props {
 	native: OpenMeteoConfig;
@@ -22,6 +23,7 @@ const DailyImagePanel: React.FC<Props> = ({ native, onChange, socket, namespace 
 		r => r.enabled !== false && /^telegram\.\d+$/.test(r.instance || ""),
 	);
 	const noHourly = (native.hourlyDays ?? 3) < 1;
+	const locations = (native.locations || []).map(l => l.name).filter(Boolean);
 
 	const sendNow = (): void => {
 		setResult(null);
@@ -71,6 +73,47 @@ const DailyImagePanel: React.FC<Props> = ({ native, onChange, socket, namespace 
 				<TextField
 					select
 					size="small"
+					sx={{ width: 200 }}
+					label={I18n.t("location")}
+					value={
+						locations.includes(native.dailyImageLocation || "")
+							? native.dailyImageLocation
+							: locations[0] || ""
+					}
+					disabled={!enabled || !locations.length}
+					onChange={e => onChange({ ...native, dailyImageLocation: e.target.value })}
+				>
+					{locations.map(n => (
+						<MenuItem
+							key={n}
+							value={n}
+						>
+							{n}
+						</MenuItem>
+					))}
+				</TextField>
+				<TextField
+					select
+					size="small"
+					sx={{ width: 260 }}
+					label={I18n.t("iconSet")}
+					value={native.dailyImageIconSet || ""}
+					disabled={!enabled}
+					onChange={e => onChange({ ...native, dailyImageIconSet: e.target.value })}
+				>
+					<MenuItem value="">{I18n.t("dailyImageIconSetInstance")}</MenuItem>
+					{ICON_SETS.map(s => (
+						<MenuItem
+							key={s.value}
+							value={s.value}
+						>
+							{s.label}
+						</MenuItem>
+					))}
+				</TextField>
+				<TextField
+					select
+					size="small"
 					sx={{ width: 160 }}
 					label={I18n.t("dailyImageTheme")}
 					value={native.dailyImageTheme === "dark" ? "dark" : "light"}
@@ -88,12 +131,6 @@ const DailyImagePanel: React.FC<Props> = ({ native, onChange, socket, namespace 
 					{I18n.t("dailyImageSendNow")}
 				</Button>
 			</Box>
-			<Typography
-				variant="caption"
-				color="text.secondary"
-			>
-				{I18n.t("dailyImageThemeHelp")} {I18n.t("dailyImageHelp")}
-			</Typography>
 			{!hasTelegram && <Alert severity="info">{I18n.t("dailyImageNoMessenger")}</Alert>}
 			{noHourly && <Alert severity="warning">{I18n.t("dailyImageNoHourly")}</Alert>}
 			{result && <Alert severity={result.ok ? "success" : "error"}>{result.text}</Alert>}

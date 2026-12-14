@@ -105,6 +105,10 @@ export interface OpenMeteoConfig {
 	dailyImageTime?: string;
 	/** light or dark picture; the weather icons are adapted automatically */
 	dailyImageTheme?: "light" | "dark";
+	/** location name of the daily image; empty or unknown = the first location */
+	dailyImageLocation?: string;
+	/** icon set of the daily image; empty = the icon set of the instance */
+	dailyImageIconSet?: string;
 	warnOfficialMinLevel: number;
 	warnExcludeKeywords: string;
 	warnExcludeDisplay: boolean;
