@@ -11,6 +11,7 @@ const {
 	buildDailyImageSvg,
 	renderPng,
 	analyzeIcon,
+	nextDailyImageTime,
 } = require("../lib/daily-image");
 
 const UNITS = { temp: "°C", wind: "km/h", precip: "mm" };
@@ -138,6 +139,22 @@ describe("daily weather image", () => {
 		// a second image in the same process (WebAssembly is initialised only once)
 		const again = await renderPng('<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>');
 		expect(again.readUInt32BE(16)).to.equal(10);
+	});
+
+	it("is due today at the set time, or tomorrow once it has passed", () => {
+		const at = (d, h, m) => new Date(2026, 11, d, h, m, 0, 0).getTime();
+		expect(nextDailyImageTime("07:00", new Date(2026, 11, 14, 6, 30)).getTime()).to.equal(at(14, 7, 0));
+		expect(nextDailyImageTime("07:00", new Date(2026, 11, 14, 7, 0)).getTime()).to.equal(at(15, 7, 0));
+		expect(nextDailyImageTime("07:00", new Date(2026, 11, 14, 22, 0)).getTime()).to.equal(at(15, 7, 0));
+		expect(nextDailyImageTime("7:05", new Date(2026, 11, 31, 8, 0)).getTime()).to.equal(
+			new Date(2027, 0, 1, 7, 5).getTime(),
+		);
+		expect(nextDailyImageTime("quatsch", new Date(2026, 11, 14, 5, 0)).getTime()).to.equal(at(14, 7, 0));
+		// day of the clock change (Europe: last Sunday of March / October)
+		const spring = nextDailyImageTime("07:00", new Date(2027, 2, 27, 9, 0));
+		expect([spring.getDate(), spring.getHours(), spring.getMinutes()]).to.deep.equal([28, 7, 0]);
+		const autumn = nextDailyImageTime("07:00", new Date(2026, 9, 24, 9, 0));
+		expect([autumn.getDate(), autumn.getHours(), autumn.getMinutes()]).to.deep.equal([25, 7, 0]);
 	});
 
 	it("sends the picture to Telegram as a photo with caption", () => {

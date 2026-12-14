@@ -30,6 +30,7 @@ const {
 	buildDailyImageSvg,
 	renderPng,
 	analyzeIcon,
+	nextDailyImageTime,
 } = require("./lib/daily-image");
 
 /** categories that are warnings: higher priority for messengers that have one */
@@ -1858,6 +1859,9 @@ class Openmeteo extends utils.Adapter {
 		// Restore warnState so restart does not re-send already-sent warnings
 		await this._loadWarnState();
 
+		// daily weather image: scheduled before the first update, so that a failing update cannot keep it off
+		this.scheduleDailyImage();
+
 		// Sofort beim Start abrufen
 		await this.runUpdate();
 		await this.runWarnUpdate();
@@ -1938,8 +1942,6 @@ class Openmeteo extends utils.Adapter {
 				liveUpdateMinutes * 60 * 1000,
 			);
 		}
-
-		this.scheduleDailyImage();
 
 		// Optional 15-minute forecast (minutely_15) with its own, aligned interval
 		if (this.config.minutelyEnabled) {
@@ -4332,15 +4334,8 @@ ${(() => {
 		if (!this.config.dailyImageEnabled) {
 			return;
 		}
-		const m = /^(\d{1,2}):(\d{2})$/.exec(String(this.config.dailyImageTime || "07:00").trim());
-		const hh = m ? Math.min(23, Number(m[1])) : 7;
-		const mm = m ? Math.min(59, Number(m[2])) : 0;
-		const next = new Date();
-		next.setHours(hh, mm, 0, 0);
-		if (next.getTime() <= Date.now() + 1000) {
-			next.setDate(next.getDate() + 1);
-		}
-		this.log.debug(`Daily image: next at ${next.toLocaleString()}`);
+		const next = nextDailyImageTime(this.config.dailyImageTime);
+		this.log.info(`Daily image: next one ${next.toLocaleString()}`);
 		this.dailyImageTimeout = this.setTimeout(async () => {
 			this.dailyImageTimeout = null;
 			try {
