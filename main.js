@@ -1259,7 +1259,7 @@ class Openmeteo extends utils.Adapter {
 		this.updateTimeout = null;
 		this.warnTimeout = null;
 		this.liveUpdateInterval = null;
-		this.dailyImageTimeout = null;
+		this.dailyImageTimeouts = [];
 		this.consecutiveFailures = 0;
 		this.warnState = {};
 		this._recentNotifications = new Map();
@@ -1303,7 +1303,7 @@ class Openmeteo extends utils.Adapter {
 			// messengers for the notifications (settings) and a test message to the chosen ones
 			getMessengers: () => this.messengerOptions(),
 			// daily weather image: send it now (button in the settings)
-			sendDailyImage: async m => ({ result: await this.sendDailyImage(m) }),
+			sendDailyImage: async m => ({ result: await this.sendDailyImage(m.row || {}, m.index) }),
 			testMessengers: async m => {
 				const rows = Array.isArray(m.messengers) ? m.messengers : this.config.messengers || [];
 				const text =
@@ -1860,7 +1860,7 @@ class Openmeteo extends utils.Adapter {
 		await this._loadWarnState();
 
 		// daily weather image: scheduled before the first update, so that a failing update cannot keep it off
-		this.scheduleDailyImage();
+		this.scheduleDailyImages();
 
 		// Sofort beim Start abrufen
 		await this.runUpdate();
@@ -4328,22 +4328,35 @@ ${(() => {
 	}
 
 	/**
-	 * Daily weather image: sends it every day at dailyImageTime (local time) when switched on.
+	 * Daily weather images: every active row of the table gets its own timer at its time (local time).
 	 */
-	scheduleDailyImage() {
-		if (!this.config.dailyImageEnabled) {
-			return;
-		}
-		const next = nextDailyImageTime(this.config.dailyImageTime);
-		this.log.info(`Daily image: next one ${next.toLocaleString(this._systemLang === "de" ? "de-DE" : "en-GB")}`);
-		this.dailyImageTimeout = this.setTimeout(async () => {
-			this.dailyImageTimeout = null;
-			try {
-				await this.sendDailyImage();
-			} catch (err) {
-				this.log.warn(`Daily image failed: ${err.message}`);
+	scheduleDailyImages() {
+		(this.config.dailyImages || []).forEach((row, i) => {
+			if (row && row.enabled !== false) {
+				this._scheduleDailyImage(i);
 			}
-			this.scheduleDailyImage();
+		});
+	}
+
+	/**
+	 * Timer of one row; it sets itself up again for the next day after sending.
+	 *
+	 * @param {number} i index of the row in dailyImages
+	 */
+	_scheduleDailyImage(i) {
+		const row = this._dailyImageRow((this.config.dailyImages || [])[i]);
+		const next = nextDailyImageTime(row.time);
+		this.log.info(
+			`Daily image ${i + 1} (${row.location || "-"}): next one ${next.toLocaleString(this._systemLang === "de" ? "de-DE" : "en-GB")}`,
+		);
+		this.dailyImageTimeouts[i] = this.setTimeout(async () => {
+			this.dailyImageTimeouts[i] = null;
+			try {
+				await this.sendDailyImage(row, i);
+			} catch (err) {
+				this.log.warn(`Daily image ${i + 1} failed: ${err.message}`);
+			}
+			this._scheduleDailyImage(i);
 		}, next.getTime() - Date.now());
 	}
 
@@ -4412,10 +4425,10 @@ ${(() => {
 	/**
 	 * Renders today's weather image of the chosen location (else the first one) as PNG.
 	 *
-	 * @param {ReturnType<Openmeteo["_dailyImageSettings"]>} [set] settings (default: the saved ones)
+	 * @param {ReturnType<Openmeteo["_dailyImageRow"]>} set row of the daily image table
 	 * @returns {Promise<{png: Buffer, name: string, lang: string}>} image, location name and language
 	 */
-	async renderDailyImage(set = this._dailyImageSettings()) {
+	async renderDailyImage(set) {
 		const valid = (this.config.locations || []).filter(l => l && normalizeId(l.name || ""));
 		// the chosen location, else the first one (also when the chosen one was deleted)
 		const loc = valid.find(l => l.name === set.location) || valid[0];
@@ -4459,45 +4472,47 @@ ${(() => {
 	}
 
 	/**
-	 * The settings of the daily image: the saved ones, or those of the settings page for "send now"
-	 * (so that a change can be tried before saving).
+	 * One row of the daily image table with its defaults
 	 *
-	 * @param {Record<string, unknown>} [over] values from the settings page
-	 * @returns {{location: string, iconSet: string, theme: string, instance: string, user: string, chatId: string}} settings
+	 * @param {Record<string, unknown>} [r] row from the settings (or from the settings page for "send now")
+	 * @returns {{time: string, location: string, iconSet: string, theme: string, instance: string, user: string, chatId: string}} row
 	 */
-	_dailyImageSettings(over = {}) {
-		const c = { ...this.config, ...over };
+	_dailyImageRow(r = {}) {
+		const v = k => (r[k] === undefined || r[k] === null ? "" : String(r[k]).trim());
 		return {
-			location: String(c.dailyImageLocation || ""),
-			iconSet: String(c.dailyImageIconSet || ""),
-			theme: c.dailyImageTheme === "dark" ? "dark" : "light",
-			instance: String(c.dailyImageInstance || ""),
-			user: String(c.dailyImageUser || ""),
-			chatId: String(c.dailyImageChatId || ""),
+			time: v("time") || "07:00",
+			location: v("location"),
+			iconSet: v("iconSet"),
+			theme: r.theme === "dark" ? "dark" : "light",
+			instance: v("instance"),
+			user: v("user"),
+			chatId: v("chatId"),
 		};
 	}
 
 	/**
-	 * Renders the daily image and sends it to the chosen Telegram instance (empty = the first one installed).
+	 * Renders a daily image and sends it to the Telegram instance of its row (empty = the first one installed).
 	 *
-	 * @param {Record<string, unknown>} [over] settings from the settings page ("send now")
+	 * @param {Record<string, unknown>} r row of the table (saved, or from the settings page for "send now")
+	 * @param {number} [i] index of the row, for the file name
 	 * @returns {Promise<number>} 1 when it was handed to Telegram
 	 */
-	async sendDailyImage(over = {}) {
-		const set = this._dailyImageSettings(over);
+	async sendDailyImage(r, i = 0) {
+		const row = this._dailyImageRow(r);
 		const installed = (await listMessengers(this)).map(o => o.value).filter(v => adapterOf(v) === "telegram");
-		const instance = set.instance && installed.includes(set.instance) ? set.instance : installed[0];
+		const instance = row.instance && installed.includes(row.instance) ? row.instance : installed[0];
 		if (!instance) {
 			throw new Error("the daily image needs the Telegram adapter - no Telegram instance is installed");
 		}
-		const { png, name, lang } = await this.renderDailyImage(set);
+		const { png, name, lang } = await this.renderDailyImage(row);
 		const dir = utils.getAbsoluteInstanceDataDir(this);
 		fs.mkdirSync(dir, { recursive: true });
-		const file = path.join(dir, "daily-image.png");
+		// one file per row: rows with the same time must not overwrite each other's picture
+		const file = path.join(dir, `daily-image-${Number(i) || 0}.png`);
 		fs.writeFileSync(file, png);
 		const caption = (I18N_DAILY_IMAGE[lang] || I18N_DAILY_IMAGE.en).caption.replace("{name}", name);
-		await MESSENGERS.telegram.sendImage(this, instance, { user: set.user, chatId: set.chatId }, { file, caption });
-		this.log.info(`Daily image sent to ${instance}`);
+		await MESSENGERS.telegram.sendImage(this, instance, { user: row.user, chatId: row.chatId }, { file, caption });
+		this.log.info(`Daily image (${name}) sent to ${instance}`);
 		return 1;
 	}
 
@@ -6910,8 +6925,10 @@ ${(() => {
 			if (this.minutelyTimeout) {
 				this.clearTimeout(this.minutelyTimeout);
 			}
-			if (this.dailyImageTimeout) {
-				this.clearTimeout(this.dailyImageTimeout);
+			for (const t of this.dailyImageTimeouts) {
+				if (t) {
+					this.clearTimeout(t);
+				}
 			}
 			callback();
 		} catch (error) {

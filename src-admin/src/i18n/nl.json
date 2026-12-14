@@ -222,9 +222,8 @@
 	"messengersNeedRunning": "De lijst met geïnstalleerde messengers verschijnt wanneer de instantie draait.",
 	"mf_sevenio_phone": "Phone number or contact",
 	"mh_sevenio": "Verplicht: nummer zoals +491701234567 of een contactnaam uit seven.io. De sms wordt verzonden via seven.io.",
-	"dailyImageHeader": "Dagelijkse weerafbeelding",
-	"dailyImageIntro": "Elke ochtend een afbeelding van de verwachting van vandaag: temperatuurverloop, neerslaghoeveelheid en -kans, maximum en minimum, wind, UV en zon. Ze wordt via Telegram verzonden.",
-	"dailyImageEnabled": "Dagelijkse weerafbeelding verzenden",
+	"dailyImageHeader": "Dagelijkse weerafbeeldingen",
+	"dailyImageIntro": "Elke dag een afbeelding van de verwachting van vandaag: temperatuurverloop, neerslaghoeveelheid en -kans, maximum en minimum, wind, UV en zon – één rij per afbeelding, bijv. één per locatie. Ze wordt via Telegram verzonden.",
 	"dailyImageTime": "Tijd",
 	"dailyImageSendNow": "Nu verzenden",
 	"dailyImageNoHourly": "De temperatuur- en neerslagcurves hebben uurwaarden nodig: zet „dagen met uurwaarden” op minstens 1.",
@@ -232,5 +231,6 @@
 	"dailyImageTheme": "Thema",
 	"dailyImageIconSetInstance": "Zoals in de algemene instellingen",
 	"dailyImageInstance": "Telegram-instantie",
-	"dailyImageNeedsTelegram": "De weerafbeelding wordt via Telegram verzonden – installeer de Telegram-adapter."
+	"dailyImageNeedsTelegram": "De weerafbeelding wordt via Telegram verzonden – installeer de Telegram-adapter.",
+	"dailyImageAdd": "Weerafbeelding toevoegen"
 }

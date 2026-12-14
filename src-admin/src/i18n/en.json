@@ -222,9 +222,8 @@
 	"messengersNeedRunning": "The list of installed messengers appears when the instance is running.",
 	"mf_sevenio_phone": "Phone number or contact",
 	"mh_sevenio": "Required: number like +491701234567 or a contact name from seven.io. The SMS is sent via seven.io.",
-	"dailyImageHeader": "Daily weather image",
-	"dailyImageIntro": "Every morning a picture of today's forecast: temperature curve over the day, precipitation amount and probability, high and low, wind, UV and sun. It is sent via Telegram.",
-	"dailyImageEnabled": "Send daily weather image",
+	"dailyImageHeader": "Daily weather images",
+	"dailyImageIntro": "Every day a picture of today's forecast: temperature curve over the day, precipitation amount and probability, high and low, wind, UV and sun – one row per picture, e.g. one for each location. It is sent via Telegram.",
 	"dailyImageTime": "Time",
 	"dailyImageSendNow": "Send now",
 	"dailyImageNoHourly": "The temperature and precipitation curves need hourly values: set \"hourly days\" to at least 1.",
@@ -232,5 +231,6 @@
 	"dailyImageTheme": "Design",
 	"dailyImageIconSetInstance": "As in the general settings",
 	"dailyImageInstance": "Telegram instance",
-	"dailyImageNeedsTelegram": "The daily image is sent via Telegram – please install the Telegram adapter."
+	"dailyImageNeedsTelegram": "The daily image is sent via Telegram – please install the Telegram adapter.",
+	"dailyImageAdd": "Add weather image"
 }

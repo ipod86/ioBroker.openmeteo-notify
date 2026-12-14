@@ -1,4 +1,21 @@
 /** a messenger instance that gets the notifications directly; which fields it uses: lib/messengers.js */
+/** one daily weather image: when, which location, how it looks and to whom */
+export interface DailyImageRow {
+	enabled: boolean;
+	/** local time "HH:MM" */
+	time: string;
+	/** location name; empty or unknown = the first location */
+	location?: string;
+	/** icon set; empty = the icon set of the instance */
+	iconSet?: string;
+	theme?: "light" | "dark";
+	/** Telegram instance; empty = the first one installed */
+	instance?: string;
+	/** Telegram user or chat; empty = everyone who talked to the bot */
+	user?: string;
+	chatId?: string;
+}
+
 export interface MessengerRow {
 	enabled: boolean;
 	instance: string;
@@ -99,21 +116,8 @@ export interface OpenMeteoConfig {
 	notifyManager?: boolean;
 	/** messengers that get the notifications directly */
 	messengers?: MessengerRow[];
-	/** daily weather image to the picture-capable messengers (Telegram) */
-	dailyImageEnabled?: boolean;
-	/** local time of the daily image, "HH:MM" */
-	dailyImageTime?: string;
-	/** light or dark picture; the weather icons are adapted automatically */
-	dailyImageTheme?: "light" | "dark";
-	/** location name of the daily image; empty or unknown = the first location */
-	dailyImageLocation?: string;
-	/** icon set of the daily image; empty = the icon set of the instance */
-	dailyImageIconSet?: string;
-	/** Telegram instance of the daily image; empty = the first one installed */
-	dailyImageInstance?: string;
-	/** Telegram user or chat of the daily image; empty = everyone who talked to the bot */
-	dailyImageUser?: string;
-	dailyImageChatId?: string;
+	/** daily weather images (Telegram), one row per picture */
+	dailyImages?: DailyImageRow[];
 	warnOfficialMinLevel: number;
 	warnExcludeKeywords: string;
 	warnExcludeDisplay: boolean;

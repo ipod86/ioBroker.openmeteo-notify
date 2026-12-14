@@ -222,9 +222,8 @@
 	"messengersNeedRunning": "Die Liste der installierten Messenger erscheint, wenn die Instanz läuft.",
 	"mf_sevenio_phone": "Telefonnummer oder Kontakt",
 	"mh_sevenio": "Pflichtfeld: Nummer im Format +491701234567 oder ein Kontaktname aus seven.io. Die SMS geht über seven.io.",
-	"dailyImageHeader": "Tägliches Wetterbild",
-	"dailyImageIntro": "Jeden Morgen ein Bild der heutigen Vorhersage: Temperaturverlauf über den Tag, Regenmenge und -wahrscheinlichkeit, Höchst- und Tiefstwert, Wind, UV und Sonne. Es wird über Telegram verschickt.",
-	"dailyImageEnabled": "Tägliches Wetterbild senden",
+	"dailyImageHeader": "Tägliche Wetterbilder",
+	"dailyImageIntro": "Jeden Tag ein Bild der heutigen Vorhersage: Temperaturverlauf über den Tag, Regenmenge und -wahrscheinlichkeit, Höchst- und Tiefstwert, Wind, UV und Sonne – eine Zeile pro Bild, z. B. eine je Ort. Es wird über Telegram verschickt.",
 	"dailyImageTime": "Uhrzeit",
 	"dailyImageSendNow": "Jetzt senden",
 	"dailyImageNoHourly": "Temperatur- und Regenkurve brauchen Stundenwerte: „Tage mit Stundenwerten“ auf mindestens 1 stellen.",
@@ -232,5 +231,6 @@
 	"dailyImageTheme": "Design",
 	"dailyImageIconSetInstance": "Wie in den allgemeinen Einstellungen",
 	"dailyImageInstance": "Telegram-Instanz",
-	"dailyImageNeedsTelegram": "Das Wetterbild wird über Telegram verschickt – bitte den Telegram-Adapter installieren."
+	"dailyImageNeedsTelegram": "Das Wetterbild wird über Telegram verschickt – bitte den Telegram-Adapter installieren.",
+	"dailyImageAdd": "Wetterbild hinzufügen"
 }
