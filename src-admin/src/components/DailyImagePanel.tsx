@@ -1,5 +1,5 @@
 import React from "react";
-import { Alert, Box, Button, FormControlLabel, Switch, TextField, Typography } from "@mui/material";
+import { Alert, Box, Button, FormControlLabel, MenuItem, Switch, TextField, Typography } from "@mui/material";
 import { I18n } from "@iobroker/adapter-react-v5";
 import { OpenMeteoConfig } from "../types";
 
@@ -68,6 +68,18 @@ const DailyImagePanel: React.FC<Props> = ({ native, onChange, socket, namespace 
 					onChange={e => onChange({ ...native, dailyImageTime: e.target.value || "07:00" })}
 					slotProps={{ inputLabel: { shrink: true } }}
 				/>
+				<TextField
+					select
+					size="small"
+					sx={{ width: 160 }}
+					label={I18n.t("dailyImageTheme")}
+					value={native.dailyImageTheme === "dark" ? "dark" : "light"}
+					disabled={!enabled}
+					onChange={e => onChange({ ...native, dailyImageTheme: e.target.value as "light" | "dark" })}
+				>
+					<MenuItem value="light">{I18n.t("widgetLight")}</MenuItem>
+					<MenuItem value="dark">{I18n.t("widgetDark")}</MenuItem>
+				</TextField>
 				<Button
 					variant="outlined"
 					disabled={busy || !hasTelegram}
@@ -80,7 +92,7 @@ const DailyImagePanel: React.FC<Props> = ({ native, onChange, socket, namespace 
 				variant="caption"
 				color="text.secondary"
 			>
-				{I18n.t("dailyImageHelp")}
+				{I18n.t("dailyImageThemeHelp")} {I18n.t("dailyImageHelp")}
 			</Typography>
 			{!hasTelegram && <Alert severity="info">{I18n.t("dailyImageNoMessenger")}</Alert>}
 			{noHourly && <Alert severity="warning">{I18n.t("dailyImageNoHourly")}</Alert>}

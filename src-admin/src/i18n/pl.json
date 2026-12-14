@@ -230,5 +230,7 @@
 	"dailyImageHelp": "„Wyślij teraz” używa zapisanych ustawień i komunikatorów.",
 	"dailyImageNoMessenger": "Dodaj powyżej instancję Telegram do komunikatorów – obraz jest wysyłany tylko tam.",
 	"dailyImageNoHourly": "Krzywe temperatury i opadów wymagają wartości godzinowych: ustaw „dni godzinowe” na co najmniej 1.",
-	"dailyImageSent": "Obraz wysłany do %s komunikatora(ów)."
+	"dailyImageSent": "Obraz wysłany do %s komunikatora(ów).",
+	"dailyImageTheme": "Motyw",
+	"dailyImageThemeHelp": "Ikony pogody z każdego zestawu są automatycznie dopasowywane do motywu, aby zawsze były dobrze widoczne."
 }

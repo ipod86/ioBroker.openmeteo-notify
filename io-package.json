@@ -204,6 +204,7 @@
     "minutelyNotifyThreshold": 0.1,
     "dailyImageEnabled": false,
     "dailyImageTime": "07:00",
+    "dailyImageTheme": "light",
     "enableAirQuality": true,
     "enableAirQualityHourly": false,
     "enableAstronomy": true,

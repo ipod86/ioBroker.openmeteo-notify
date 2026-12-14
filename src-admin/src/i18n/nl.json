@@ -230,5 +230,7 @@
 	"dailyImageHelp": "„Nu verzenden” gebruikt de opgeslagen instellingen en messengers.",
 	"dailyImageNoMessenger": "Voeg hierboven een Telegram-instantie toe aan de messengers – alleen daarheen gaat de afbeelding.",
 	"dailyImageNoHourly": "De temperatuur- en neerslagcurves hebben uurwaarden nodig: zet „dagen met uurwaarden” op minstens 1.",
-	"dailyImageSent": "Afbeelding naar %s messenger(s) verzonden."
+	"dailyImageSent": "Afbeelding naar %s messenger(s) verzonden.",
+	"dailyImageTheme": "Thema",
+	"dailyImageThemeHelp": "De weericonen van elke iconenset worden automatisch aan het thema aangepast, zodat ze altijd goed zichtbaar zijn."
 }

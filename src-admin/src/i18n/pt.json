@@ -230,5 +230,7 @@
 	"dailyImageHelp": "«Enviar agora» usa as definições e mensageiros já guardados.",
 	"dailyImageNoMessenger": "Adicione uma instância Telegram aos mensageiros acima – a imagem só é enviada para lá.",
 	"dailyImageNoHourly": "As curvas de temperatura e precipitação precisam de valores horários: defina «dias horários» para pelo menos 1.",
-	"dailyImageSent": "Imagem enviada para %s mensageiro(s)."
+	"dailyImageSent": "Imagem enviada para %s mensageiro(s).",
+	"dailyImageTheme": "Tema",
+	"dailyImageThemeHelp": "Os ícones meteorológicos de cada conjunto são adaptados automaticamente ao tema para estarem sempre visíveis."
 }

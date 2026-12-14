@@ -230,5 +230,7 @@
 	"dailyImageHelp": "„Jetzt senden“ nutzt die gespeicherten Einstellungen und die bereits gespeicherten Messenger.",
 	"dailyImageNoMessenger": "Lege oben bei den Messengern eine Telegram-Instanz an – nur dorthin wird das Bild gesendet.",
 	"dailyImageNoHourly": "Temperatur- und Regenkurve brauchen Stundenwerte: „Tage mit Stundenwerten“ auf mindestens 1 stellen.",
-	"dailyImageSent": "Bild an %s Messenger gesendet."
+	"dailyImageSent": "Bild an %s Messenger gesendet.",
+	"dailyImageTheme": "Design",
+	"dailyImageThemeHelp": "Die Wetter-Icons jedes Icon-Sets werden automatisch an das Design angepasst, damit sie immer gut zu erkennen sind."
 }

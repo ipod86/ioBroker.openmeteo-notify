@@ -230,5 +230,7 @@
 	"dailyImageHelp": "“立即发送”使用已保存的设置和消息服务。",
 	"dailyImageNoMessenger": "请在上方消息服务中添加 Telegram 实例——图片只发送到那里。",
 	"dailyImageNoHourly": "温度和降水曲线需要逐小时数据：请将“逐小时天数”至少设为 1。",
-	"dailyImageSent": "图片已发送到 %s 个消息服务。"
+	"dailyImageSent": "图片已发送到 %s 个消息服务。",
+	"dailyImageTheme": "主题",
+	"dailyImageThemeHelp": "每个图标集的天气图标都会自动适配主题，始终清晰可见。"
 }

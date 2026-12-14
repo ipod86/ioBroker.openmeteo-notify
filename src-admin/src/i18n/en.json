@@ -230,5 +230,7 @@
 	"dailyImageHelp": "\"Send now\" uses the saved settings and the messengers already saved.",
 	"dailyImageNoMessenger": "Add a Telegram instance to the messengers above - the image is only sent there.",
 	"dailyImageNoHourly": "The temperature and precipitation curves need hourly values: set \"hourly days\" to at least 1.",
-	"dailyImageSent": "Image sent to %s messenger(s)."
+	"dailyImageSent": "Image sent to %s messenger(s).",
+	"dailyImageTheme": "Design",
+	"dailyImageThemeHelp": "The weather icons of every icon set are adapted to the design automatically, so they can always be seen."
 }

@@ -230,5 +230,7 @@
 	"dailyImageHelp": "« Envoyer maintenant » utilise les paramètres et messageries déjà enregistrés.",
 	"dailyImageNoMessenger": "Ajoutez une instance Telegram aux messageries ci-dessus – l'image n'est envoyée que là.",
 	"dailyImageNoHourly": "Les courbes de température et de précipitations nécessitent des valeurs horaires : réglez « jours horaires » sur au moins 1.",
-	"dailyImageSent": "Image envoyée à %s messagerie(s)."
+	"dailyImageSent": "Image envoyée à %s messagerie(s).",
+	"dailyImageTheme": "Thème",
+	"dailyImageThemeHelp": "Les icônes météo de chaque jeu sont adaptées automatiquement au thème afin de rester toujours visibles."
 }

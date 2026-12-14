@@ -103,6 +103,8 @@ export interface OpenMeteoConfig {
 	dailyImageEnabled?: boolean;
 	/** local time of the daily image, "HH:MM" */
 	dailyImageTime?: string;
+	/** light or dark picture; the weather icons are adapted automatically */
+	dailyImageTheme?: "light" | "dark";
 	warnOfficialMinLevel: number;
 	warnExcludeKeywords: string;
 	warnExcludeDisplay: boolean;

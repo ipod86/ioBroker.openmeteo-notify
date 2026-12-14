@@ -2,7 +2,16 @@
 const { describe, it } = require("mocha");
 const { expect } = require("chai");
 const { MESSENGERS } = require("../lib/messengers");
-const { DEFAULT_LAYOUT, collectDailyData, buildDailyImageSvg, renderPng } = require("../lib/daily-image");
+const fs = require("node:fs");
+const path = require("node:path");
+const {
+	DEFAULT_LAYOUT,
+	THEMES,
+	collectDailyData,
+	buildDailyImageSvg,
+	renderPng,
+	analyzeIcon,
+} = require("../lib/daily-image");
 
 const UNITS = { temp: "°C", wind: "km/h", precip: "mm" };
 
@@ -84,20 +93,40 @@ describe("daily weather image", () => {
 		expect(svg).to.include("#14171c");
 	});
 
-	it("draws the icons of the icon set and inverts them on request", async () => {
+	it("draws each icon with its contrast treatment", async () => {
 		const data = await collectDailyData(states(), "x", "Testort");
-		const plain = buildDailyImageSvg({ data, lang: "de", units: UNITS, iconHref: () => "data:image/svg+xml;base64,AA" });
-		expect(plain.match(/<image /g)).to.have.length(9); // header + every 3rd hour
-		expect(plain).not.to.include('filter="url(#inv)"');
-		const inv = buildDailyImageSvg({
+		const plain = buildDailyImageSvg({
 			data,
 			lang: "de",
 			units: UNITS,
 			iconHref: () => "data:image/svg+xml;base64,AA",
-			invertIcons: true,
 		});
-		expect(inv).to.include('filter="url(#inv)"');
+		expect(plain.match(/<image /g)).to.have.length(9); // header + every 3rd hour
+		expect(plain).not.to.include('filter="url(#');
+		const fx = buildDailyImageSvg({
+			data,
+			lang: "de",
+			units: UNITS,
+			iconHref: (_c, isDay) => ({ href: "data:image/svg+xml;base64,AA", fx: isDay ? "halo" : "invert" }),
+		});
+		expect(fx).to.include('filter="url(#halo)"');
+		expect(fx).to.include('filter="url(#inv)"');
 		expect(DEFAULT_LAYOUT.iconSet).to.equal("");
+	});
+
+	it("finds the icons that need help to be seen on a theme", async function () {
+		this.timeout(20000);
+		const href = f =>
+			`data:image/${f.endsWith("png") ? "png" : "svg+xml"};base64,${fs.readFileSync(path.join(__dirname, "../admin/icons", f)).toString("base64")}`;
+		const cloud = href("basmilius/wmo_03.png"); // white cloud
+		const wmo = href("wmo_svg/wmo_61.svg"); // black line art
+		const sun = href("basmilius/wmo_00.png"); // yellow sun
+		expect(await analyzeIcon(cloud, THEMES.light.card)).to.equal("halo");
+		expect(await analyzeIcon(cloud, THEMES.dark.card)).to.equal("");
+		expect(await analyzeIcon(wmo, THEMES.dark.card)).to.equal("invert");
+		expect(await analyzeIcon(wmo, THEMES.light.card)).to.equal("");
+		expect(await analyzeIcon(sun, THEMES.light.card)).to.equal("");
+		expect(await analyzeIcon(sun, THEMES.dark.card)).to.equal("");
 	});
 
 	it("renders a PNG without a browser", async function () {

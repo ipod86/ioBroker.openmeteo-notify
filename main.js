@@ -23,7 +23,14 @@ const {
 const { buildChartWidget, hasLightText } = require("./lib/chart-widget");
 const { buildNowcast, isSnow, THUNDER_LP } = require("./lib/nowcast");
 const { sendToMessenger, listMessengers, MESSENGERS, adapterOf } = require("./lib/messengers");
-const { DEFAULT_LAYOUT, collectDailyData, buildDailyImageSvg, renderPng } = require("./lib/daily-image");
+const {
+	DEFAULT_LAYOUT,
+	THEMES,
+	collectDailyData,
+	buildDailyImageSvg,
+	renderPng,
+	analyzeIcon,
+} = require("./lib/daily-image");
 
 /** categories that are warnings: higher priority for messengers that have one */
 const ALERT_CATEGORIES = new Set(["official_warning", "storm", "thunderstorm"]);
@@ -4352,9 +4359,10 @@ ${(() => {
 	 *
 	 * @param {{day: Record<string, any>, hours: {weathercode: any, is_day: any}[]}} data from collectDailyData
 	 * @param {string} iconSet icon set of the image
-	 * @returns {Promise<Map<string, string>>} "code|isDay" → data URL
+	 * @param {string} bg background colour the icons stand on, for the contrast check (analyzeIcon)
+	 * @returns {Promise<Map<string, {href: string, fx: string}>>} "code|isDay" → icon and its treatment
 	 */
-	async _dailyImageIcons(data, iconSet) {
+	async _dailyImageIcons(data, iconSet, bg) {
 		const still = { basmilius_animated: "basmilius", amcharts_animated: "amcharts_static" };
 		const set = still[iconSet] || iconSet;
 		const wanted = [[data.day.weathercode, true]];
@@ -4373,7 +4381,8 @@ ${(() => {
 			}
 			const url = this._weatherIconUrl(Number(code), set, isDay);
 			if (!byUrl.has(url)) {
-				byUrl.set(url, await this._iconDataUrl(url));
+				const href = await this._iconDataUrl(url);
+				byUrl.set(url, href ? { href, fx: await analyzeIcon(href, bg) } : null);
 			}
 			if (byUrl.get(url)) {
 				out.set(key, byUrl.get(url));
@@ -4429,10 +4438,10 @@ ${(() => {
 		}
 		const rawLang = (this._systemLang || "en").toLowerCase();
 		const lang = I18N_CHART[rawLang] ? rawLang : I18N_CHART[rawLang.split("-")[0]] ? rawLang.split("-")[0] : "en";
-		const layout = { ...DEFAULT_LAYOUT };
+		const layout = { ...DEFAULT_LAYOUT, theme: this.config.dailyImageTheme === "dark" ? "dark" : "light" };
 		// the icon set of the instance unless the layout names its own
 		const iconSet = layout.iconSet || this.config.iconSet || "basmilius";
-		const icons = await this._dailyImageIcons(data, iconSet);
+		const icons = await this._dailyImageIcons(data, iconSet, THEMES[layout.theme].card);
 		const svg = buildDailyImageSvg({
 			data,
 			lang,
@@ -4442,8 +4451,6 @@ ${(() => {
 				precip: this.config.precipitationUnit === "inch" ? "in" : "mm",
 			},
 			iconHref: (code, isDay) => icons.get(`${code}|${isDay ? 1 : 0}`) || null,
-			// the WMO symbols are black lines - light on a dark image
-			invertIcons: iconSet === "wmo_svg" && layout.theme === "dark",
 			layout,
 		});
 		return { png: await renderPng(svg), name: loc.name, lang };
