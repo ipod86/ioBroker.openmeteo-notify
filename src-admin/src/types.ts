@@ -109,6 +109,11 @@ export interface OpenMeteoConfig {
 	dailyImageLocation?: string;
 	/** icon set of the daily image; empty = the icon set of the instance */
 	dailyImageIconSet?: string;
+	/** Telegram instance of the daily image; empty = the first one installed */
+	dailyImageInstance?: string;
+	/** Telegram user or chat of the daily image; empty = everyone who talked to the bot */
+	dailyImageUser?: string;
+	dailyImageChatId?: string;
 	warnOfficialMinLevel: number;
 	warnExcludeKeywords: string;
 	warnExcludeDisplay: boolean;

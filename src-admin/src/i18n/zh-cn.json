@@ -223,13 +223,14 @@
 	"mf_sevenio_phone": "Phone number or contact",
 	"mh_sevenio": "必填：类似 +491701234567 的号码或 seven.io 中的联系人名称。短信通过 seven.io 发送。",
 	"dailyImageHeader": "每日天气图片",
-	"dailyImageIntro": "每天早上发送今日预报的图片：全天温度曲线、降水量和降水概率、最高和最低气温、风、紫外线和日照。发送到上方能显示图片的消息服务（目前为 Telegram）。",
+	"dailyImageIntro": "每天早上发送今日预报的图片：全天温度曲线、降水量和降水概率、最高和最低气温、风、紫外线和日照。通过 Telegram 发送。",
 	"dailyImageEnabled": "发送每日天气图片",
 	"dailyImageTime": "时间",
 	"dailyImageSendNow": "立即发送",
-	"dailyImageNoMessenger": "请在上方消息服务中添加 Telegram 实例——图片只发送到那里。",
 	"dailyImageNoHourly": "温度和降水曲线需要逐小时数据：请将“逐小时天数”至少设为 1。",
-	"dailyImageSent": "图片已发送到 %s 个消息服务。",
+	"dailyImageSent": "图片已发送到 Telegram。",
 	"dailyImageTheme": "主题",
-	"dailyImageIconSetInstance": "与常规设置相同"
+	"dailyImageIconSetInstance": "与常规设置相同",
+	"dailyImageInstance": "Telegram 实例",
+	"dailyImageNeedsTelegram": "天气图片通过 Telegram 发送——请安装 Telegram 适配器。"
 }

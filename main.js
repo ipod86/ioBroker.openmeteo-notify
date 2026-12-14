@@ -1303,7 +1303,7 @@ class Openmeteo extends utils.Adapter {
 			// messengers for the notifications (settings) and a test message to the chosen ones
 			getMessengers: () => this.messengerOptions(),
 			// daily weather image: send it now (button in the settings)
-			sendDailyImage: async () => ({ result: await this.sendDailyImage() }),
+			sendDailyImage: async m => ({ result: await this.sendDailyImage(m) }),
 			testMessengers: async m => {
 				const rows = Array.isArray(m.messengers) ? m.messengers : this.config.messengers || [];
 				const text =
@@ -4335,7 +4335,7 @@ ${(() => {
 			return;
 		}
 		const next = nextDailyImageTime(this.config.dailyImageTime);
-		this.log.info(`Daily image: next one ${next.toLocaleString()}`);
+		this.log.info(`Daily image: next one ${next.toLocaleString(this._systemLang === "de" ? "de-DE" : "en-GB")}`);
 		this.dailyImageTimeout = this.setTimeout(async () => {
 			this.dailyImageTimeout = null;
 			try {
@@ -4412,12 +4412,13 @@ ${(() => {
 	/**
 	 * Renders today's weather image of the chosen location (else the first one) as PNG.
 	 *
+	 * @param {ReturnType<Openmeteo["_dailyImageSettings"]>} [set] settings (default: the saved ones)
 	 * @returns {Promise<{png: Buffer, name: string, lang: string}>} image, location name and language
 	 */
-	async renderDailyImage() {
+	async renderDailyImage(set = this._dailyImageSettings()) {
 		const valid = (this.config.locations || []).filter(l => l && normalizeId(l.name || ""));
 		// the chosen location, else the first one (also when the chosen one was deleted)
-		const loc = valid.find(l => l.name === this.config.dailyImageLocation) || valid[0];
+		const loc = valid.find(l => l.name === set.location) || valid[0];
 		if (!loc) {
 			throw new Error("no location configured");
 		}
@@ -4437,8 +4438,8 @@ ${(() => {
 		const lang = I18N_CHART[rawLang] ? rawLang : I18N_CHART[rawLang.split("-")[0]] ? rawLang.split("-")[0] : "en";
 		const layout = {
 			...DEFAULT_LAYOUT,
-			theme: this.config.dailyImageTheme === "dark" ? "dark" : "light",
-			iconSet: WIDGET_ICON_SETS.includes(this.config.dailyImageIconSet) ? this.config.dailyImageIconSet : "",
+			theme: set.theme,
+			iconSet: WIDGET_ICON_SETS.includes(set.iconSet) ? set.iconSet : "",
 		};
 		// the icon set of the instance unless the layout names its own
 		const iconSet = layout.iconSet || this.config.iconSet || "basmilius";
@@ -4458,34 +4459,46 @@ ${(() => {
 	}
 
 	/**
-	 * Renders the daily image and sends it to the messengers of the settings that can show a picture.
+	 * The settings of the daily image: the saved ones, or those of the settings page for "send now"
+	 * (so that a change can be tried before saving).
 	 *
-	 * @returns {Promise<number>} number of messengers it went to
+	 * @param {Record<string, unknown>} [over] values from the settings page
+	 * @returns {{location: string, iconSet: string, theme: string, instance: string, user: string, chatId: string}} settings
 	 */
-	async sendDailyImage() {
-		const rows = (this.config.messengers || []).filter(
-			r => r && r.instance && r.enabled !== false && MESSENGERS[adapterOf(r.instance)]?.sendImage,
-		);
-		if (!rows.length) {
-			throw new Error("no messenger that can send pictures (Telegram) is set up");
+	_dailyImageSettings(over = {}) {
+		const c = { ...this.config, ...over };
+		return {
+			location: String(c.dailyImageLocation || ""),
+			iconSet: String(c.dailyImageIconSet || ""),
+			theme: c.dailyImageTheme === "dark" ? "dark" : "light",
+			instance: String(c.dailyImageInstance || ""),
+			user: String(c.dailyImageUser || ""),
+			chatId: String(c.dailyImageChatId || ""),
+		};
+	}
+
+	/**
+	 * Renders the daily image and sends it to the chosen Telegram instance (empty = the first one installed).
+	 *
+	 * @param {Record<string, unknown>} [over] settings from the settings page ("send now")
+	 * @returns {Promise<number>} 1 when it was handed to Telegram
+	 */
+	async sendDailyImage(over = {}) {
+		const set = this._dailyImageSettings(over);
+		const installed = (await listMessengers(this)).map(o => o.value).filter(v => adapterOf(v) === "telegram");
+		const instance = set.instance && installed.includes(set.instance) ? set.instance : installed[0];
+		if (!instance) {
+			throw new Error("the daily image needs the Telegram adapter - no Telegram instance is installed");
 		}
-		const { png, name, lang } = await this.renderDailyImage();
+		const { png, name, lang } = await this.renderDailyImage(set);
 		const dir = utils.getAbsoluteInstanceDataDir(this);
 		fs.mkdirSync(dir, { recursive: true });
 		const file = path.join(dir, "daily-image.png");
 		fs.writeFileSync(file, png);
 		const caption = (I18N_DAILY_IMAGE[lang] || I18N_DAILY_IMAGE.en).caption.replace("{name}", name);
-		let n = 0;
-		for (const row of rows) {
-			try {
-				await MESSENGERS[adapterOf(row.instance)].sendImage(this, row.instance, row, { file, caption });
-				n++;
-			} catch (err) {
-				this.log.warn(`Daily image to ${row.instance} failed: ${err.message}`);
-			}
-		}
-		this.log.info(`Daily image sent to ${n} messenger(s)`);
-		return n;
+		await MESSENGERS.telegram.sendImage(this, instance, { user: set.user, chatId: set.chatId }, { file, caption });
+		this.log.info(`Daily image sent to ${instance}`);
+		return 1;
 	}
 
 	/**
