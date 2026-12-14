@@ -84,6 +84,22 @@ describe("daily weather image", () => {
 		expect(svg).to.include("#14171c");
 	});
 
+	it("draws the icons of the icon set and inverts them on request", async () => {
+		const data = await collectDailyData(states(), "x", "Testort");
+		const plain = buildDailyImageSvg({ data, lang: "de", units: UNITS, iconHref: () => "data:image/svg+xml;base64,AA" });
+		expect(plain.match(/<image /g)).to.have.length(9); // header + every 3rd hour
+		expect(plain).not.to.include('filter="url(#inv)"');
+		const inv = buildDailyImageSvg({
+			data,
+			lang: "de",
+			units: UNITS,
+			iconHref: () => "data:image/svg+xml;base64,AA",
+			invertIcons: true,
+		});
+		expect(inv).to.include('filter="url(#inv)"');
+		expect(DEFAULT_LAYOUT.iconSet).to.equal("");
+	});
+
 	it("renders a PNG without a browser", async function () {
 		this.timeout(20000);
 		const data = await collectDailyData(states(), "x", "Testort");

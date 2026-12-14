@@ -23,7 +23,7 @@ const {
 const { buildChartWidget, hasLightText } = require("./lib/chart-widget");
 const { buildNowcast, isSnow, THUNDER_LP } = require("./lib/nowcast");
 const { sendToMessenger, listMessengers, MESSENGERS, adapterOf } = require("./lib/messengers");
-const { collectDailyData, buildDailyImageSvg, renderPng } = require("./lib/daily-image");
+const { DEFAULT_LAYOUT, collectDailyData, buildDailyImageSvg, renderPng } = require("./lib/daily-image");
 
 /** categories that are warnings: higher priority for messengers that have one */
 const ALERT_CATEGORIES = new Set(["official_warning", "storm", "thunderstorm"]);
@@ -4346,6 +4346,66 @@ ${(() => {
 	}
 
 	/**
+	 * The weather icons the daily image needs, as data URLs. Animated sets are drawn by their still
+	 * counterpart: a rendered picture shows the first frame only, in which the basmilius rain drops are
+	 * still invisible. Custom icons come from the ioBroker file storage.
+	 *
+	 * @param {{day: Record<string, any>, hours: {weathercode: any, is_day: any}[]}} data from collectDailyData
+	 * @param {string} iconSet icon set of the image
+	 * @returns {Promise<Map<string, string>>} "code|isDay" → data URL
+	 */
+	async _dailyImageIcons(data, iconSet) {
+		const still = { basmilius_animated: "basmilius", amcharts_animated: "amcharts_static" };
+		const set = still[iconSet] || iconSet;
+		const wanted = [[data.day.weathercode, true]];
+		for (const h of data.hours) {
+			wanted.push([h.weathercode, h.is_day === true || h.is_day === 1 || h.is_day === "1"]);
+		}
+		const byUrl = new Map();
+		const out = new Map();
+		for (const [code, isDay] of wanted) {
+			if (code === null || code === undefined || code === "") {
+				continue;
+			}
+			const key = `${code}|${isDay ? 1 : 0}`;
+			if (out.has(key)) {
+				continue;
+			}
+			const url = this._weatherIconUrl(Number(code), set, isDay);
+			if (!byUrl.has(url)) {
+				byUrl.set(url, await this._iconDataUrl(url));
+			}
+			if (byUrl.get(url)) {
+				out.set(key, byUrl.get(url));
+			}
+		}
+		return out;
+	}
+
+	/**
+	 * An icon URL of the adapter (/adapter/… = shipped, /files/<ns>/… = file storage) as data URL
+	 *
+	 * @param {string} url icon URL
+	 * @returns {Promise<string|null>} data URL or null when the file is missing
+	 */
+	async _iconDataUrl(url) {
+		const mime = url.endsWith(".png") ? "image/png" : "image/svg+xml";
+		try {
+			let buf;
+			if (url.startsWith("/adapter/openmeteo-notify/")) {
+				const file = path.join(__dirname, "admin", url.slice("/adapter/openmeteo-notify/".length));
+				buf = fs.existsSync(file) ? fs.readFileSync(file) : null;
+			} else {
+				const m = /^\/files\/([^/]+)\/(.+)$/.exec(url);
+				buf = m ? (await this.readFileAsync(m[1], m[2])).file : null;
+			}
+			return buf ? `data:${mime};base64,${Buffer.from(buf).toString("base64")}` : null;
+		} catch {
+			return null;
+		}
+	}
+
+	/**
 	 * Renders today's weather image of the first location as PNG.
 	 *
 	 * @returns {Promise<{png: Buffer, name: string, lang: string}>} image, location name and language
@@ -4369,18 +4429,10 @@ ${(() => {
 		}
 		const rawLang = (this._systemLang || "en").toLowerCase();
 		const lang = I18N_CHART[rawLang] ? rawLang : I18N_CHART[rawLang.split("-")[0]] ? rawLang.split("-")[0] : "en";
-		const iconCache = new Map();
-		const iconHref = (code, isDay) => {
-			const url = weatherIconUrl(Number(code), "basmilius", isDay);
-			if (!iconCache.has(url)) {
-				const file = path.join(__dirname, "admin", url.replace(/^\/adapter\/openmeteo-notify\//, ""));
-				iconCache.set(
-					url,
-					fs.existsSync(file) ? `data:image/png;base64,${fs.readFileSync(file).toString("base64")}` : null,
-				);
-			}
-			return iconCache.get(url);
-		};
+		const layout = { ...DEFAULT_LAYOUT };
+		// the icon set of the instance unless the layout names its own
+		const iconSet = layout.iconSet || this.config.iconSet || "basmilius";
+		const icons = await this._dailyImageIcons(data, iconSet);
 		const svg = buildDailyImageSvg({
 			data,
 			lang,
@@ -4389,7 +4441,10 @@ ${(() => {
 				wind: { ms: "m/s", mph: "mph", kn: "kn" }[this.config.windspeedUnit] || "km/h",
 				precip: this.config.precipitationUnit === "inch" ? "in" : "mm",
 			},
-			iconHref,
+			iconHref: (code, isDay) => icons.get(`${code}|${isDay ? 1 : 0}`) || null,
+			// the WMO symbols are black lines - light on a dark image
+			invertIcons: iconSet === "wmo_svg" && layout.theme === "dark",
+			layout,
 		});
 		return { png: await renderPng(svg), name: loc.name, lang };
 	}

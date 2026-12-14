@@ -318,7 +318,7 @@ This adapter is an independent community project and is not affiliated with or e
 	### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
-* (ipod86) feat: daily weather image – every morning a picture of today's forecast (temperature curve, precipitation, high/low, wind, UV, sun) to Telegram, drawn without a browser
+* (ipod86) feat: daily weather image – every morning a picture of today's forecast (temperature curve, precipitation, high/low, wind, UV, sun) to Telegram, drawn without a browser, with the icon set of the instance
 * (ipod86) fix: the settings page is shown in all eleven languages (before only English and German were loaded); missing messenger texts translated
 * (ipod86) fix: ioBroker Visu app (iot): messages only go to the devices entered in the row (the device list was in the wrong place, so every phone got them)
 
