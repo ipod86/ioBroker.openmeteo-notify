@@ -317,7 +317,7 @@ This adapter is an independent community project and is not affiliated with or e
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.8.0 (2026-12-14)
 * (ipod86) feat: daily weather image – every morning a picture of today's forecast to Telegram (light or dark, icon set of your choice), drawn without a browser
 * (ipod86) fix: the settings page is shown in all eleven languages (before only English and German were loaded); missing messenger texts translated
 * (ipod86) fix: ioBroker Visu app (iot): messages only go to the devices entered in the row (the device list was in the wrong place, so every phone got them)
@@ -336,18 +336,6 @@ This adapter is an independent community project and is not affiliated with or e
 
 ### 0.5.1 (2026-11-12)
 * (ipod86) fix: build script of the web components throws instead of process.exit (repochecker E5050)
-
-### 0.5.0 (2026-11-09)
-* (ipod86) chore: clearer adapter title ("Open-Meteo Weather & Severe Weather Alerts") and keywords for existing features (pollen, air quality, UV, astronomy, no API key)
-* (ipod86) docs: widget overview and animated icon set images in the README
-* (ipod86) feat: option to hide excluded official warnings in widgets and screensaver too (data points unchanged)
-* (ipod86) fix: negative frost threshold can be typed in the settings
-* (ipod86) fix: excluded official warnings no longer send "lifted" or update messages
-* (ipod86) feat: widgets (web components) for AURA (0.106.0+), vis-2 (2.20.7+), devices (4.3.0+) and other visualisations – weather widget and screensaver
-* (ipod86) feat: own icon set per widget (web component)
-* (ipod86) fix: a widget never draws more days than the forecast has (empty second row)
-* (ipod86) fix: WMO symbols light on dark backgrounds with an own text color
-* (ipod86) fix: wind chart showed NaN where a view has no gust values
 
 Older changelogs are available in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 

@@ -100,6 +100,18 @@
 
 ### 0.0.1
 * Initial release
+## 0.5.0 (2026-11-09)
+* (ipod86) chore: clearer adapter title ("Open-Meteo Weather & Severe Weather Alerts") and keywords for existing features (pollen, air quality, UV, astronomy, no API key)
+* (ipod86) docs: widget overview and animated icon set images in the README
+* (ipod86) feat: option to hide excluded official warnings in widgets and screensaver too (data points unchanged)
+* (ipod86) fix: negative frost threshold can be typed in the settings
+* (ipod86) fix: excluded official warnings no longer send "lifted" or update messages
+* (ipod86) feat: widgets (web components) for AURA (0.106.0+), vis-2 (2.20.7+), devices (4.3.0+) and other visualisations – weather widget and screensaver
+* (ipod86) feat: own icon set per widget (web component)
+* (ipod86) fix: a widget never draws more days than the forecast has (empty second row)
+* (ipod86) fix: WMO symbols light on dark backgrounds with an own text color
+* (ipod86) fix: wind chart showed NaN where a view has no gust values
+
 ## 0.4.1 (2026-10-22)
 * (ipod86) feat: short-range forecast in all widgets (text line, precipitation strip, "15 min" chart view) and as `minutely.text` – widget size unchanged
 
