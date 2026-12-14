@@ -321,7 +321,7 @@ Dieser Adapter ist ein unabhängiges Community-Projekt und steht in keiner Verbi
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.8.0 (2026-12-14)
 * (ipod86) feat: tägliches Wetterbild – jeden Morgen ein Bild der heutigen Vorhersage an Telegram (hell oder dunkel, Icon-Set wählbar), ohne Browser gezeichnet
 * (ipod86) fix: die Einstellungsseite erscheint in allen elf Sprachen (vorher wurden nur Englisch und Deutsch geladen); fehlende Messenger-Texte übersetzt
 * (ipod86) fix: ioBroker Visu App (iot): Meldungen gehen nur an die in der Zeile eingetragenen Geräte (die Geräteliste stand an der falschen Stelle, daher bekam jedes Handy sie)
