@@ -4,6 +4,9 @@ import { I18n } from "@iobroker/adapter-react-v5";
 import { OpenMeteoConfig } from "../types";
 import { ICON_SETS } from "./IconSetPicker";
 
+const STILL: Record<string, string> = { basmilius_animated: "basmilius", amcharts_animated: "amcharts_static" };
+const STILL_SETS = ICON_SETS.filter(s => !STILL[s.value]);
+
 interface Props {
 	native: OpenMeteoConfig;
 	onChange: (newNative: OpenMeteoConfig) => void;
@@ -24,6 +27,8 @@ const DailyImagePanel: React.FC<Props> = ({ native, onChange, socket, namespace 
 	);
 	const noHourly = (native.hourlyDays ?? 3) < 1;
 	const locations = (native.locations || []).map(l => l.name).filter(Boolean);
+	// a picture shows the first frame only - animated sets are drawn as their still counterpart anyway
+	const iconSet = STILL[native.dailyImageIconSet || ""] ?? (native.dailyImageIconSet || "");
 
 	const sendNow = (): void => {
 		setResult(null);
@@ -97,12 +102,12 @@ const DailyImagePanel: React.FC<Props> = ({ native, onChange, socket, namespace 
 					size="small"
 					sx={{ width: 260 }}
 					label={I18n.t("iconSet")}
-					value={native.dailyImageIconSet || ""}
+					value={iconSet}
 					disabled={!enabled}
 					onChange={e => onChange({ ...native, dailyImageIconSet: e.target.value })}
 				>
 					<MenuItem value="">{I18n.t("dailyImageIconSetInstance")}</MenuItem>
-					{ICON_SETS.map(s => (
+					{STILL_SETS.map(s => (
 						<MenuItem
 							key={s.value}
 							value={s.value}
