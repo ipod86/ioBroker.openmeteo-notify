@@ -99,6 +99,10 @@ export interface OpenMeteoConfig {
 	notifyManager?: boolean;
 	/** messengers that get the notifications directly */
 	messengers?: MessengerRow[];
+	/** daily weather image to the picture-capable messengers (Telegram) */
+	dailyImageEnabled?: boolean;
+	/** local time of the daily image, "HH:MM" */
+	dailyImageTime?: string;
 	warnOfficialMinLevel: number;
 	warnExcludeKeywords: string;
 	warnExcludeDisplay: boolean;

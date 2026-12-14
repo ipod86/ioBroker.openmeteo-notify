@@ -23,6 +23,9 @@ This adapter retrieves weather forecast data from the free [Open-Meteo API](http
 ### Weather notifications via ioBroker notification manager
 The adapter sends individual notifications for configurable weather events — storm warnings, thunderstorm alerts, and official warnings from national meteorological services (DWD for Germany, MeteoAlarm for Europe). They go to the **ioBroker notification system** (forwarded by the notification manager) and/or directly to messengers: Telegram, e-mail, Pushover, Pushsafer, Gotify, WhatsApp and Signal (CallMeBot), SMS (gsmsms, seven.io), Discord, MAX, the ioBroker Visu app (iot) and Synology Chat — each in its own format with the fields it needs (recipient, phone number, channel, …). Only installed messengers are offered; any other messenger can be used via the notification manager.
 
+### Daily weather image
+Every morning at a time of your choice the adapter sends a picture of today's forecast for the first location to Telegram: temperature curve over the day with weather symbols, precipitation amount per hour and probability, high and low, wind with gusts, UV index, sunshine hours, sunrise and sunset. The picture is drawn by the adapter itself (SVG, rendered to PNG with [resvg](https://github.com/yisibl/resvg-js) as WebAssembly) — no browser, no Puppeteer, nothing to compile. Switch it on under *Notifications → Daily weather image*; "Send now" sends one at once. The curves need hourly values (*hourly days* at least 1).
+
 ### Configurable HTML widget
 The adapter generates a ready-to-use HTML data point (`widget`) that can be embedded directly in VIS, vis-2 or any ioBroker dashboard — no external tools or manual CSS needed. Theme (light/dark), background transparency, card transparency, font size and card color are all configurable directly in the adapter settings.
 
@@ -297,6 +300,7 @@ The widgets show the short-range forecast without changing their size (option pe
 - **Meteocons** by [Bas Milius](https://github.com/basmilius/weather-icons) – MIT License
 - **amCharts Weather Icons** by [amCharts](https://www.amcharts.com/free-animated-svg-weather-icons/) – [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - **WMO meteorological symbols** by [OGC MetOcean DWG](https://github.com/OGCMetOceanDWG/WorldWeatherSymbols) – CC BY 4.0
+- **Roboto** font (daily weather image) by [The Roboto Project Authors](https://github.com/googlefonts/roboto-classic) – [SIL Open Font License 1.1](lib/fonts/OFL.txt)
 
 ## Disclaimer
 
@@ -314,6 +318,7 @@ This adapter is an independent community project and is not affiliated with or e
 	### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+* (ipod86) feat: daily weather image – every morning a picture of today's forecast (temperature curve, precipitation, high/low, wind, UV, sun) to Telegram, drawn without a browser
 * (ipod86) fix: the settings page is shown in all eleven languages (before only English and German were loaded); missing messenger texts translated
 * (ipod86) fix: ioBroker Visu app (iot): messages only go to the devices entered in the row (the device list was in the wrong place, so every phone got them)
 

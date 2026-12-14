@@ -221,5 +221,14 @@
 	"messengersNoneInstalled": "Geen ondersteunde messenger geïnstalleerd. Ondersteund worden Telegram, e-mail, Pushover, Pushsafer, Gotify, WhatsApp en Signal (CallMeBot), sms (gsmsms, seven.io), Discord, MAX, de ioBroker Visu-app (iot) en Synology Chat.",
 	"messengersNeedRunning": "De lijst met geïnstalleerde messengers verschijnt wanneer de instantie draait.",
 	"mf_sevenio_phone": "Phone number or contact",
-	"mh_sevenio": "Verplicht: nummer zoals +491701234567 of een contactnaam uit seven.io. De sms wordt verzonden via seven.io."
+	"mh_sevenio": "Verplicht: nummer zoals +491701234567 of een contactnaam uit seven.io. De sms wordt verzonden via seven.io.",
+	"dailyImageHeader": "Dagelijkse weerafbeelding",
+	"dailyImageIntro": "Elke ochtend een afbeelding van de verwachting van vandaag voor de eerste locatie: temperatuurverloop, neerslaghoeveelheid en -kans, maximum en minimum, wind, UV en zon. Ze gaat naar de messengers hierboven die afbeeldingen kunnen tonen (momenteel Telegram).",
+	"dailyImageEnabled": "Dagelijkse weerafbeelding verzenden",
+	"dailyImageTime": "Tijd",
+	"dailyImageSendNow": "Nu verzenden",
+	"dailyImageHelp": "„Nu verzenden” gebruikt de opgeslagen instellingen en messengers.",
+	"dailyImageNoMessenger": "Voeg hierboven een Telegram-instantie toe aan de messengers – alleen daarheen gaat de afbeelding.",
+	"dailyImageNoHourly": "De temperatuur- en neerslagcurves hebben uurwaarden nodig: zet „dagen met uurwaarden” op minstens 1.",
+	"dailyImageSent": "Afbeelding naar %s messenger(s) verzonden."
 }

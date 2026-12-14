@@ -70,7 +70,7 @@ describe("messengers", () => {
 			message: "Sturm in Berlin",
 			title: "Open-Meteo",
 			priority: "high",
-			devices: JSON.stringify(["iPhone A", "iPhone B"]),
+			payload: { devices: JSON.stringify(["iPhone A", "iPhone B"]) },
 		});
 		expect(h.calls[5]).to.include({ id: "iot.0.app.message", ack: false });
 		expect(h.calls[6]).to.deep.equal({

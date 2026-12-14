@@ -221,5 +221,14 @@
 	"messengersNoneInstalled": "未安装任何受支持的消息服务。支持的有 Telegram、电子邮件、Pushover、Pushsafer、Gotify、WhatsApp 和 Signal（CallMeBot）、短信（gsmsms、seven.io）、Discord、MAX、ioBroker Visu 应用（iot）以及 Synology Chat。",
 	"messengersNeedRunning": "实例运行时会显示已安装的消息服务列表。",
 	"mf_sevenio_phone": "Phone number or contact",
-	"mh_sevenio": "必填：类似 +491701234567 的号码或 seven.io 中的联系人名称。短信通过 seven.io 发送。"
+	"mh_sevenio": "必填：类似 +491701234567 的号码或 seven.io 中的联系人名称。短信通过 seven.io 发送。",
+	"dailyImageHeader": "每日天气图片",
+	"dailyImageIntro": "每天早上发送第一个地点今日预报的图片：全天温度曲线、降水量和降水概率、最高和最低气温、风、紫外线和日照。发送到上方能显示图片的消息服务（目前为 Telegram）。",
+	"dailyImageEnabled": "发送每日天气图片",
+	"dailyImageTime": "时间",
+	"dailyImageSendNow": "立即发送",
+	"dailyImageHelp": "“立即发送”使用已保存的设置和消息服务。",
+	"dailyImageNoMessenger": "请在上方消息服务中添加 Telegram 实例——图片只发送到那里。",
+	"dailyImageNoHourly": "温度和降水曲线需要逐小时数据：请将“逐小时天数”至少设为 1。",
+	"dailyImageSent": "图片已发送到 %s 个消息服务。"
 }

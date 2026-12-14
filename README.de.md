@@ -23,6 +23,9 @@ Dieser Adapter ruft Wetterdaten von der kostenlosen [Open-Meteo API](https://ope
 ### Wettermeldungen über den ioBroker Notification Manager
 Der Adapter sendet individuelle Benachrichtigungen für konfigurierbare Wetterlagen — Sturmwarnungen, Gewittermeldungen und amtliche Warnungen nationaler Wetterdienste (DWD für Deutschland, MeteoAlarm für Europa). Sie gehen an das **ioBroker-Benachrichtigungssystem** (weitergeleitet vom Benachrichtigungsmanager) und/oder direkt an Messenger: Telegram, E-Mail, Pushover, Pushsafer, Gotify, WhatsApp und Signal (CallMeBot), SMS (gsmsms, seven.io), Discord, MAX, die ioBroker Visu App (iot) und Synology Chat — jeweils im eigenen Format mit den Feldern, die der Messenger braucht (Empfänger, Telefonnummer, Kanal, …). Angeboten werden nur installierte Messenger; jeden anderen erreichst du über den Benachrichtigungsmanager.
 
+### Tägliches Wetterbild
+Jeden Morgen zu einer wählbaren Uhrzeit schickt der Adapter ein Bild der heutigen Vorhersage für den ersten Ort an Telegram: Temperaturverlauf über den Tag mit Wettersymbolen, Regenmenge pro Stunde und Regenwahrscheinlichkeit, Höchst- und Tiefstwert, Wind mit Böen, UV-Index, Sonnenstunden, Sonnenauf- und -untergang. Das Bild zeichnet der Adapter selbst (SVG, mit [resvg](https://github.com/yisibl/resvg-js) als WebAssembly in PNG umgewandelt) – ohne Browser, ohne Puppeteer, ohne Kompilieren. Einschalten unter *Benachrichtigungen → Tägliches Wetterbild*; „Jetzt senden“ schickt sofort eins. Die Kurven brauchen Stundenwerte („Tage mit Stundenwerten“ mindestens 1).
+
 ### Konfigurierbares HTML-Widget
 Der Adapter erzeugt einen fertigen HTML-Datenpunkt (`widget`), der direkt in VIS, vis-2 oder jedem ioBroker-Dashboard eingebettet werden kann — ohne externe Tools oder manuelles CSS. Theme (hell/dunkel), Hintergrundtransparenz, Kartentransparenz, Schriftgröße und Kartenfarbe sind direkt in den Adaptereinstellungen konfigurierbar.
 
@@ -300,6 +303,7 @@ Die Widgets zeigen die Kurzfristvorhersage, ohne ihre Größe zu ändern (Option
 - **Meteocons** von [Bas Milius](https://github.com/basmilius/weather-icons) – MIT-Lizenz
 - **amCharts Weather Icons** von [amCharts](https://www.amcharts.com/free-animated-svg-weather-icons/) – [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - **WMO meteorologische Symbole** von [OGC MetOcean DWG](https://github.com/OGCMetOceanDWG/WorldWeatherSymbols) – CC BY 4.0
+- Schrift **Roboto** (Wetterbild) von [The Roboto Project Authors](https://github.com/googlefonts/roboto-classic) – [SIL Open Font License 1.1](lib/fonts/OFL.txt)
 
 ## Haftungsausschluss
 
@@ -317,6 +321,11 @@ Dieser Adapter ist ein unabhängiges Community-Projekt und steht in keiner Verbi
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (ipod86) feat: tägliches Wetterbild – jeden Morgen ein Bild der heutigen Vorhersage (Temperaturverlauf, Regen, Höchst-/Tiefstwert, Wind, UV, Sonne) an Telegram, ohne Browser gezeichnet
+* (ipod86) fix: die Einstellungsseite erscheint in allen elf Sprachen (vorher wurden nur Englisch und Deutsch geladen); fehlende Messenger-Texte übersetzt
+* (ipod86) fix: ioBroker Visu App (iot): Meldungen gehen nur an die in der Zeile eingetragenen Geräte (die Geräteliste stand an der falschen Stelle, daher bekam jedes Handy sie)
+
 ### 0.7.0 (2026-12-02)
 * (ipod86) feat: Web-Komponenten – Ort und Widget aus einer Liste wählbar (selectSendTo; AURA ab 0.113.2, vis-2 ab 2.20.10), eingerichtete Widgets laufen weiter
 

@@ -221,5 +221,14 @@
 	"messengersNoneInstalled": "Aucune messagerie prise en charge n'est installée. Sont pris en charge Telegram, l'e-mail, Pushover, Pushsafer, Gotify, WhatsApp et Signal (CallMeBot), les SMS (gsmsms, seven.io), Discord, MAX, l'application ioBroker Visu (iot) et Synology Chat.",
 	"messengersNeedRunning": "La liste des messageries installées apparaît lorsque l'instance est en marche.",
 	"mf_sevenio_phone": "Phone number or contact",
-	"mh_sevenio": "Obligatoire : un numéro comme +491701234567 ou un nom de contact de seven.io. Le SMS est envoyé via seven.io."
+	"mh_sevenio": "Obligatoire : un numéro comme +491701234567 ou un nom de contact de seven.io. Le SMS est envoyé via seven.io.",
+	"dailyImageHeader": "Image météo quotidienne",
+	"dailyImageIntro": "Chaque matin, une image des prévisions du jour pour le premier lieu : courbe de température, quantité et probabilité de précipitations, maximum et minimum, vent, UV et soleil. Elle est envoyée aux messageries ci-dessus capables d'afficher des images (actuellement Telegram).",
+	"dailyImageEnabled": "Envoyer l'image météo quotidienne",
+	"dailyImageTime": "Heure",
+	"dailyImageSendNow": "Envoyer maintenant",
+	"dailyImageHelp": "« Envoyer maintenant » utilise les paramètres et messageries déjà enregistrés.",
+	"dailyImageNoMessenger": "Ajoutez une instance Telegram aux messageries ci-dessus – l'image n'est envoyée que là.",
+	"dailyImageNoHourly": "Les courbes de température et de précipitations nécessitent des valeurs horaires : réglez « jours horaires » sur au moins 1.",
+	"dailyImageSent": "Image envoyée à %s messagerie(s)."
 }

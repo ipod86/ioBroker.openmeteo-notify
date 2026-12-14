@@ -18,10 +18,12 @@ const {
 	I18N_SUMMARY,
 	I18N_WARNINGS,
 	I18N_CHART,
+	I18N_DAILY_IMAGE,
 } = require("./lib/i18n");
 const { buildChartWidget, hasLightText } = require("./lib/chart-widget");
 const { buildNowcast, isSnow, THUNDER_LP } = require("./lib/nowcast");
-const { sendToMessenger, listMessengers } = require("./lib/messengers");
+const { sendToMessenger, listMessengers, MESSENGERS, adapterOf } = require("./lib/messengers");
+const { collectDailyData, buildDailyImageSvg, renderPng } = require("./lib/daily-image");
 
 /** categories that are warnings: higher priority for messengers that have one */
 const ALERT_CATEGORIES = new Set(["official_warning", "storm", "thunderstorm"]);
@@ -1249,6 +1251,7 @@ class Openmeteo extends utils.Adapter {
 		this.updateTimeout = null;
 		this.warnTimeout = null;
 		this.liveUpdateInterval = null;
+		this.dailyImageTimeout = null;
 		this.consecutiveFailures = 0;
 		this.warnState = {};
 		this._recentNotifications = new Map();
@@ -1291,6 +1294,8 @@ class Openmeteo extends utils.Adapter {
 			getWidgets: () => this.widgetOptions(),
 			// messengers for the notifications (settings) and a test message to the chosen ones
 			getMessengers: () => this.messengerOptions(),
+			// daily weather image: send it now (button in the settings)
+			sendDailyImage: async () => ({ result: await this.sendDailyImage() }),
 			testMessengers: async m => {
 				const rows = Array.isArray(m.messengers) ? m.messengers : this.config.messengers || [];
 				const text =
@@ -1926,6 +1931,8 @@ class Openmeteo extends utils.Adapter {
 				liveUpdateMinutes * 60 * 1000,
 			);
 		}
+
+		this.scheduleDailyImage();
 
 		// Optional 15-minute forecast (minutely_15) with its own, aligned interval
 		if (this.config.minutelyEnabled) {
@@ -4309,6 +4316,113 @@ ${(() => {
 		} catch (err) {
 			this.log.warn(`Notification to ${row.instance} failed: ${err.message}`);
 		}
+	}
+
+	/**
+	 * Daily weather image: sends it every day at dailyImageTime (local time) when switched on.
+	 */
+	scheduleDailyImage() {
+		if (!this.config.dailyImageEnabled) {
+			return;
+		}
+		const m = /^(\d{1,2}):(\d{2})$/.exec(String(this.config.dailyImageTime || "07:00").trim());
+		const hh = m ? Math.min(23, Number(m[1])) : 7;
+		const mm = m ? Math.min(59, Number(m[2])) : 0;
+		const next = new Date();
+		next.setHours(hh, mm, 0, 0);
+		if (next.getTime() <= Date.now() + 1000) {
+			next.setDate(next.getDate() + 1);
+		}
+		this.log.debug(`Daily image: next at ${next.toLocaleString()}`);
+		this.dailyImageTimeout = this.setTimeout(async () => {
+			this.dailyImageTimeout = null;
+			try {
+				await this.sendDailyImage();
+			} catch (err) {
+				this.log.warn(`Daily image failed: ${err.message}`);
+			}
+			this.scheduleDailyImage();
+		}, next.getTime() - Date.now());
+	}
+
+	/**
+	 * Renders today's weather image of the first location as PNG.
+	 *
+	 * @returns {Promise<{png: Buffer, name: string, lang: string}>} image, location name and language
+	 */
+	async renderDailyImage() {
+		const loc = (this.config.locations || []).find(l => l && normalizeId(l.name || ""));
+		if (!loc) {
+			throw new Error("no location configured");
+		}
+		const locId = normalizeId(loc.name);
+		const data = await collectDailyData(
+			async id => {
+				const st = await this.getStateAsync(id);
+				return st ? st.val : null;
+			},
+			locId,
+			loc.name,
+		);
+		if (!data.hours.length) {
+			this.log.warn('Daily image: no hourly values for today - set "hourly days" to at least 1');
+		}
+		const rawLang = (this._systemLang || "en").toLowerCase();
+		const lang = I18N_CHART[rawLang] ? rawLang : I18N_CHART[rawLang.split("-")[0]] ? rawLang.split("-")[0] : "en";
+		const iconCache = new Map();
+		const iconHref = (code, isDay) => {
+			const url = weatherIconUrl(Number(code), "basmilius", isDay);
+			if (!iconCache.has(url)) {
+				const file = path.join(__dirname, "admin", url.replace(/^\/adapter\/openmeteo-notify\//, ""));
+				iconCache.set(
+					url,
+					fs.existsSync(file) ? `data:image/png;base64,${fs.readFileSync(file).toString("base64")}` : null,
+				);
+			}
+			return iconCache.get(url);
+		};
+		const svg = buildDailyImageSvg({
+			data,
+			lang,
+			units: {
+				temp: this.config.temperatureUnit === "fahrenheit" ? "°F" : "°C",
+				wind: { ms: "m/s", mph: "mph", kn: "kn" }[this.config.windspeedUnit] || "km/h",
+				precip: this.config.precipitationUnit === "inch" ? "in" : "mm",
+			},
+			iconHref,
+		});
+		return { png: await renderPng(svg), name: loc.name, lang };
+	}
+
+	/**
+	 * Renders the daily image and sends it to the messengers of the settings that can show a picture.
+	 *
+	 * @returns {Promise<number>} number of messengers it went to
+	 */
+	async sendDailyImage() {
+		const rows = (this.config.messengers || []).filter(
+			r => r && r.instance && r.enabled !== false && MESSENGERS[adapterOf(r.instance)]?.sendImage,
+		);
+		if (!rows.length) {
+			throw new Error("no messenger that can send pictures (Telegram) is set up");
+		}
+		const { png, name, lang } = await this.renderDailyImage();
+		const dir = utils.getAbsoluteInstanceDataDir(this);
+		fs.mkdirSync(dir, { recursive: true });
+		const file = path.join(dir, "daily-image.png");
+		fs.writeFileSync(file, png);
+		const caption = (I18N_DAILY_IMAGE[lang] || I18N_DAILY_IMAGE.en).caption.replace("{name}", name);
+		let n = 0;
+		for (const row of rows) {
+			try {
+				await MESSENGERS[adapterOf(row.instance)].sendImage(this, row.instance, row, { file, caption });
+				n++;
+			} catch (err) {
+				this.log.warn(`Daily image to ${row.instance} failed: ${err.message}`);
+			}
+		}
+		this.log.info(`Daily image sent to ${n} messenger(s)`);
+		return n;
 	}
 
 	/**
@@ -6719,6 +6833,9 @@ ${(() => {
 			}
 			if (this.minutelyTimeout) {
 				this.clearTimeout(this.minutelyTimeout);
+			}
+			if (this.dailyImageTimeout) {
+				this.clearTimeout(this.dailyImageTimeout);
 			}
 			callback();
 		} catch (error) {

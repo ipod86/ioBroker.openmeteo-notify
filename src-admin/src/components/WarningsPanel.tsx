@@ -15,6 +15,7 @@ import {
 import { I18n } from "@iobroker/adapter-react-v5";
 import { OpenMeteoConfig } from "../types";
 import MessengersPanel from "./MessengersPanel";
+import DailyImagePanel from "./DailyImagePanel";
 
 interface Props {
 	native: OpenMeteoConfig;
@@ -52,6 +53,13 @@ const WarningsPanel: React.FC<Props> = ({
 				namespace={namespace}
 				notificationManagerInstalled={notificationManagerInstalled}
 				notificationManagerRunning={notificationManagerRunning}
+			/>
+			<Divider />
+			<DailyImagePanel
+				native={native}
+				onChange={onChange}
+				socket={socket}
+				namespace={namespace}
 			/>
 			<Divider />
 			{/* Official warnings */}

@@ -221,5 +221,14 @@
 	"messengersNoneInstalled": "No hay ningún mensajero compatible instalado. Son compatibles Telegram, correo electrónico, Pushover, Pushsafer, Gotify, WhatsApp y Signal (CallMeBot), SMS (gsmsms, seven.io), Discord, MAX, la app ioBroker Visu (iot) y Synology Chat.",
 	"messengersNeedRunning": "La lista de mensajeros instalados aparece cuando la instancia está en marcha.",
 	"mf_sevenio_phone": "Phone number or contact",
-	"mh_sevenio": "Obligatorio: número como +491701234567 o un nombre de contacto de seven.io. El SMS se envía a través de seven.io."
+	"mh_sevenio": "Obligatorio: número como +491701234567 o un nombre de contacto de seven.io. El SMS se envía a través de seven.io.",
+	"dailyImageHeader": "Imagen meteorológica diaria",
+	"dailyImageIntro": "Cada mañana una imagen de la previsión de hoy para la primera ubicación: curva de temperatura, cantidad y probabilidad de precipitación, máxima y mínima, viento, UV y sol. Se envía a los mensajeros de arriba que pueden mostrar imágenes (actualmente Telegram).",
+	"dailyImageEnabled": "Enviar imagen meteorológica diaria",
+	"dailyImageTime": "Hora",
+	"dailyImageSendNow": "Enviar ahora",
+	"dailyImageHelp": "«Enviar ahora» usa los ajustes y mensajeros ya guardados.",
+	"dailyImageNoMessenger": "Añade una instancia de Telegram a los mensajeros de arriba: la imagen solo se envía allí.",
+	"dailyImageNoHourly": "Las curvas de temperatura y precipitación necesitan valores horarios: ajusta «días horarios» a 1 como mínimo.",
+	"dailyImageSent": "Imagen enviada a %s mensajero(s)."
 }
