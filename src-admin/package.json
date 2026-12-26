@@ -8,13 +8,13 @@
         "@iobroker/adapter-react-v5": "^8.3.3",
         "@mui/icons-material": "^6.5.0",
         "@mui/material": "^6.5.0",
-        "@vitejs/plugin-react": "^6.3.1",
         "@types/react": "^18.3.31",
         "@types/react-dom": "^18.3.7",
+        "@vitejs/plugin-react": "^6.3.1",
         "react": "^18.3.1",
         "react-dom": "^18.3.1",
         "typescript": "^7.0.2",
-        "vite": "^8.3.8"
+        "vite": "^8.4.1"
     },
     "scripts": {
         "start": "vite",
