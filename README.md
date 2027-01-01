@@ -343,7 +343,7 @@ Older changelogs are available in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 
 MIT License
 
-Copyright (c) 2026 ipod86 <david@graef.email>
+Copyright (c) 2026-2027 ipod86 <david@graef.email>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
